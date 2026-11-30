@@ -73,6 +73,9 @@ int ultrasonicWrapper::ultrasonicWrapper_readValues(int *distances){
     int S2errorCount = 0;
     int S1hitCount = 0;
     int S2hitCount = 0;
+    
+    distances[0] = 0;
+    distances[1] = 0;
 
     while ((micros() - startingTime) < 1000000){
 
@@ -84,8 +87,6 @@ int ultrasonicWrapper::ultrasonicWrapper_readValues(int *distances){
         //distances[1] = S2_measuredDistance;
         // by setting as measuredDistance, it transmits 0 bc readings below 1m truncate to 0, and -1 for sensor timeout (no detection)
         // fix below; actually checks to see whether hit is greater than the threshold to count as detection
-        distances[0] = (S1hitCount >= REPEAT_COUNT) ? 1 : 0;
-        distances[1] = (S2hitCount >= REPEAT_COUNT) ? 1 : 0;
         
         // Use the detected values to set the counts
         if(S1_measuredDistance >= ERROR_COEFFICIENT * s1_calibrated_distance || S1_measuredDistance < 0){
@@ -113,6 +114,11 @@ int ultrasonicWrapper::ultrasonicWrapper_readValues(int *distances){
             S2errorCount = 0;
             S2hitCount = 0;
         }
+
+        // fix here:
+        distances[0] = (S1hitCount >= REPEAT_COUNT) ? 1 : 0;
+        distances[1] = (S2hitCount >= REPEAT_COUNT) ? 1 : 0;
+
         // check to make sure value counts are right, then wait.
         if(S1errorCount >= REPEAT_COUNT || S2errorCount >= REPEAT_COUNT){return -1;};
         if(S1hitCount >= REPEAT_COUNT || S2hitCount >= REPEAT_COUNT){return 1;};

@@ -17,9 +17,11 @@ static SemaphoreHandle_t udpMutex = NULL;
 
 static void wifi_rebind_udp(void) {
 	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) { // lock Mutex
+		Serial.println("UDP disconnected. Attempting to reconnect...");
 		udp.stop();
 		udp.begin(udpPort);
 		xSemaphoreGive(udpMutex); // unlock mutex
+		Serial.println("UDP reconencted");
 	}
 }
 
@@ -35,6 +37,7 @@ void network_init(void) {
 
 	// Wifi setup
 	WiFi.mode(WIFI_STA); // Station mode (can declare as Access Point (AP) if needed)
+	WiFi.setSleep(false);
 	WiFi.begin(ssid, password);
 	while (WiFi.status() != WL_CONNECTED) {
     	delay(1000);

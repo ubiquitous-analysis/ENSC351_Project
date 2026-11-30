@@ -53,9 +53,10 @@ void hitDetectorTask(void *parameters) {
 
 void ultrasonicTask(void *parameters) {
 	// Scan ultrasonic sensor for distances
-	int ultrasonicDistances[2];
+	int ultrasonicDistances[2] = {0, 0};
 	while (1) {
-		if (w1.ultrasonicWrapper_readValues(ultrasonicDistances) == 1) {
+		int status = w1.ultrasonicWrapper_readValues(ultrasonicDistances);
+		if ((ultrasonicDistances[0] == 1 || ultrasonicDistances[1] == 1)) {
 			network_send_ultrasonic(ultrasonicDistances);
 		}
 		vTaskDelay(pdMS_TO_TICKS(50));
