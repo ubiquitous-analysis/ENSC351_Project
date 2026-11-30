@@ -17,7 +17,7 @@ bool breakbeam_scan(bool *isBroken) {
 
     if (reading != lastReading) {
         lastReading = reading;
-        bool broken = (reading == HIGH); // HIGH = 1 = light beam cut
+        bool broken = (reading == LOW); // HIGH = 1 = light beam cut
         Serial.printf("BREAKBEAM STATE CHANGE: %s\n", broken ? "BROKEN" : "UNBROKEN");
         
         if (isBroken) {
@@ -28,3 +28,4 @@ bool breakbeam_scan(bool *isBroken) {
     return false; // No state change occured
 }
 
+// for later: consider whether we need debouncing for this sensor
