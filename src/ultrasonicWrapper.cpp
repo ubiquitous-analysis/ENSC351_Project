@@ -80,8 +80,12 @@ int ultrasonicWrapper::ultrasonicWrapper_readValues(int *distances){
         double S1_measuredDistance =  s1.ultrasonic_getDistance();
         double S2_measuredDistance =  s2.ultrasonic_getDistance();
 
-        distances[0] = S1_measuredDistance;
-        distances[1] = S2_measuredDistance;
+        //distances[0] = S1_measuredDistance;
+        //distances[1] = S2_measuredDistance;
+        // by setting as measuredDistance, it transmits 0 bc readings below 1m truncate to 0, and -1 for sensor timeout (no detection)
+        // fix below; actually checks to see whether hit is greater than the threshold to count as detection
+        distances[0] = (S1hitCount >= REPEAT_COUNT) ? 1 : 0;
+        distances[1] = (S2hitCount >= REPEAT_COUNT) ? 1 : 0;
         
         // Use the detected values to set the counts
         if(S1_measuredDistance >= ERROR_COEFFICIENT * s1_calibrated_distance || S1_measuredDistance < 0){
