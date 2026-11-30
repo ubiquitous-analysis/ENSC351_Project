@@ -30,6 +30,7 @@ void scoreLogic_markEvent(enum event_type event, enum player eventPlayer){
 
 // start the logic thread, initialize values, creates the scoreboard objects    
 void scoreLogic_init(){
+    printf("scoreLogic --INITIALIZED\n");
     assert(!isInitialized);
     isInitialized = true;
     pthread_create(&id, NULL, checkAccelerometer,NULL);

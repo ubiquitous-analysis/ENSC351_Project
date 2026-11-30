@@ -1,0 +1,1 @@
+/usr/bin/aarch64-linux-gnu-g++ -g -fsanitize=address -pthread -Wl,--dependency-file=CMakeFiles/beagleOutput.dir/link.d CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o CMakeFiles/beagleOutput.dir/src/main.cpp.o CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o -o beagleOutput  ../hal/libhal.a

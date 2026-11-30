@@ -1,0 +1,8 @@
+/home/nathan/ensc351/work/ENSC351_Project/build/CMakeFiles/edit_cache.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/CMakeFiles/rebuild_cache.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/hal/CMakeFiles/hal.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/hal/CMakeFiles/edit_cache.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/hal/CMakeFiles/rebuild_cache.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/app/CMakeFiles/beagleOutput.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/app/CMakeFiles/edit_cache.dir
+/home/nathan/ensc351/work/ENSC351_Project/build/app/CMakeFiles/rebuild_cache.dir

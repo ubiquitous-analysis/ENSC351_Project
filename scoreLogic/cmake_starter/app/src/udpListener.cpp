@@ -1,4 +1,5 @@
 #include "udpListener.h"
+#include "eventEnums.h"
 #include "scoreLogic.h"
 #include <assert.h>
 #include <stdbool.h>
@@ -54,37 +55,44 @@ static void* udpListenerThreadProcess(void* arg) {
 
         char messageTx[MAX_LEN];
 
+        enum player player_num;
+        if (strstr(messageRx, "P_ONE") != NULL) {
+            player_num = PLAYER_1;
+        } else if (strstr(messageRx, "P_TWO") != NULL) {
+            player_num = PLAYER_2;
+        }
+
         if (strncmp(messageRx, "RFID_TAG", 8) == 0) { // RFID
-            void scoreLogic_markEvent(RFID);
+            scoreLogic_markEvent(RFID, player_num);
         }
         else if (strncmp(messageRx, "BREAKBEAM STATUS", 24) == 0) { // BREAKBEAM
-            if (strchr(messageRx, 'BROKEN') != NULL) {
-                void scoreLogic_markEvent(BREAKBEAM);
+            if (strstr(messageRx, "BROKEN") != NULL) {
+                scoreLogic_markEvent(BREAKBEAM, player_num);
             }
         }
         else if (strncmp(messageRx, "HIT DETECTED", 12) == 0) { // ACCELEROMETER
-            if (strchr(messageRx, 'YES') != NULL) {
-                void scoreLogic_markEvent(ACCELEROMETER);
+            if (strstr(messageRx, "YES") != NULL) {
+                scoreLogic_markEvent(ACCELEROMETER, player_num);
             }
         }
         else if (strncmp(messageRx, "ULTRASONIC", 10) == 0) { // ULTRASONIC
             if (strchr(messageRx, '1') != NULL) {
-                scoreLogic_markEvent(ULTRASONIC);
+                scoreLogic_markEvent(ULTRASONIC, player_num);
             }
         }
         else if (strncmp(messageRx, "FOB KEY PRESSED", 15) == 0) { // FOB
             switch (messageRx[17]) {
                 case 0: // sigA: INCR
-                    void scoreLogic_markEvent(INCR_BUTTON);
+                    scoreLogic_markEvent(INCR_BUTTON, player_num);
                     break;
                 case 1: // sigB: DECR
-                    void scoreLogic_markEvent(DECR_BUTTON);
+                    scoreLogic_markEvent(DECR_BUTTON, player_num);
                     break;
                 case 2: // sigC: UNDO
-                    void scoreLogic_markEvent(UNDO_BUTTON);
+                    scoreLogic_markEvent(UNDO_BUTTON, player_num);
                     break;
                 case 3: // sigD: SETWIN
-                    void scoreLogic_markEvent(setWIN_BUTTON);
+                    scoreLogic_markEvent(setWIN_BUTTON, player_num);
                     break;
                 default:
                     break;
@@ -101,17 +109,18 @@ static void* udpListenerThreadProcess(void* arg) {
 
 
 void udpListener_init(void) {
+    printf("UDP -- INITIALIZING\n");
     assert(!is_initialized);
     s_stop = false; // in case we reinitialize and stop was true
     // create socket
     socketDescriptor = socket(PF_INET, SOCK_DGRAM, 0);
-
     // struct as found in lecs
     struct sockaddr_in sin;
     memset(&sin, 0, sizeof(sin));
     sin.sin_family = AF_INET;
     sin.sin_addr.s_addr = htonl(INADDR_ANY);
     sin.sin_port = htons(PORT);
+    
 
     // bind socket
     if (bind(socketDescriptor, (struct sockaddr*) &sin, sizeof(sin)) < 0) { // in case of failure
@@ -120,10 +129,11 @@ void udpListener_init(void) {
         socketDescriptor = -1;
         exit(EXIT_FAILURE);
     }
-
+    
     // thread initialization
     is_initialized = true;
     pthread_create(&s_thread, NULL, udpListenerThreadProcess, NULL);
+    printf("UDP -- GOT HERE!\n");
 }
 
 void udpListener_cleanup(void) {
