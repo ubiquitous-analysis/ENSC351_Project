@@ -1,5 +1,5 @@
 #include <time.h>
-#include "timingFunctions.h"
+#include "hal/timingFunctions.h"
 // returns current clock time in ms
 long long getTimeInMs(void)
 {

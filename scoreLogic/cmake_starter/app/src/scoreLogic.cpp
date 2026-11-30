@@ -4,7 +4,7 @@
 #include "stdio.h"
 #include <cassert>
 #include "eventSystem.h"
-#include "timingFunctions.h"
+#include "hal/timingFunctions.h"
 
 EventSystem player1;
 EventSystem player2;
@@ -81,5 +81,6 @@ int scoreLogic_getScore(enum player scorePlayer){
             return player2.getScore();
         default:
             printf("This line should not be reached\n");
+            return 0;
     }
 }

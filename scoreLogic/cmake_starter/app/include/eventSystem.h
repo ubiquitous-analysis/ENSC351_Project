@@ -1,7 +1,7 @@
 #ifndef EVENT_SYSTEM
 #define EVENT_SYSTEM
 #include "eventEnums.h"
-#include "player.h"
+#include "hal/player.h"
 #include <queue>
 
 struct eventTag{

@@ -9,7 +9,7 @@ void EventSystem::addEvent(enum event_type event, long long timeMs){
     #endif
     switch (event) {
         case ULTRASONIC:
-            eventQueue.push((eventTag){ULTRASONIC,timeMs});
+            eventQueue.push({ULTRASONIC,timeMs});
             latestEvent = {ULTRASONIC,timeMs};
             // check if a point should be added from the accelerometer. 
             // Then set flag to false because a new value is being added under the threshold
@@ -42,7 +42,7 @@ void EventSystem::addEvent(enum event_type event, long long timeMs){
 
         case RFID:
             // this case is also nasty
-            eventQueue.push((eventTag){RFID,timeMs});
+            eventQueue.push({RFID,timeMs});
             latestEvent = {RFID,timeMs};
             // check if a point should be added from the accelerometer. 
             // Then set flag to false because a new value is being added under the threshold
