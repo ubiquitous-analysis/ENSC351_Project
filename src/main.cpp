@@ -1,4 +1,3 @@
-#include <array>
 #include "network.h"
 #include "rfid.h"
 #include "breakbeam.h"
@@ -9,6 +8,15 @@
 ultrasonicWrapper w1;
 
 // Creating tasks for FreeRTOS use
+
+void wifiTask(void *parameters) {
+	// Credit to Simply Explained for background WiFi connection guide
+	// https://www.youtube.com/watch?v=YSGPcm-qxDA
+	while (1) {
+		keepWiFirunning();
+		vTaskDelay(pdMS_TO_TICKS(2500));
+	}
+}
 
 void rfidTask(void *parameters) {
 	// Scan RFID reader
@@ -76,6 +84,7 @@ void setup() {
 
 	// Initialize background tasks
 	// xTaskCreate(funcname, taskname, stacksize, taskparameters, priority, taskhandle)
+	xTaskCreate(wifiTask,        "Background WiFi", 5000, NULL, 1, NULL);
     xTaskCreate(rfidTask,        "RFID",        3072, NULL, 1, NULL);
     xTaskCreate(breakbeamTask,   "Breakbeam",   2048, NULL, 1, NULL);
     xTaskCreate(hitDetectorTask, "HitDetector", 2048, NULL, 1, NULL);

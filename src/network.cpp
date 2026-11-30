@@ -15,6 +15,14 @@ static WiFiUDP udp;
 // Creating Mutex handle
 static SemaphoreHandle_t udpMutex = NULL;
 
+static void wifi_rebind_udp(void) {
+	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) { // lock Mutex
+		udp.stop();
+		udp.begin(udpPort);
+		xSemaphoreGive(udpMutex); // unlock mutex
+	}
+}
+
 void network_init(void) {
     // Initializing serial monitor
 	Serial.begin(115200);
@@ -37,6 +45,35 @@ void network_init(void) {
 
 	// UDP setup
 	udp.begin(udpPort);
+}
+
+void keepWiFirunning(void) {
+	// Credit to Simply Explained for background WiFi connection guide
+	// https://www.youtube.com/watch?v=YSGPcm-qxDA
+		if (WiFi.status() == WL_CONNECTED) {
+			return;
+		}
+
+		// If WiFi disconnected, attempt to reconnect
+		Serial.println("WiFi disconnected. Attempting to reconnect...");
+		WiFi.mode(WIFI_STA); // Station mode (can declare as Access Point (AP) if needed)
+		WiFi.disconnect(false, false); // clear previous wifi state
+		WiFi.begin(ssid, password);
+
+		// Must set timer to retry wifi connection
+		unsigned long timestampMs = millis();
+		while (WiFi.status() != WL_CONNECTED && (millis() - timestampMs) < 20000) { // counts for 20 seconds to reestablish wifi ocnnection
+			vTaskDelay(pdMS_TO_TICKS(1000));
+			Serial.println("Connecting to WiFi...");
+		}
+		
+		if (WiFi.status() == WL_CONNECTED) {
+			Serial.print("WiFi connected. IP Address: ");
+			Serial.println(WiFi.localIP());
+			wifi_rebind_udp();
+		} else {
+			Serial.println("WiFi reconnected timed out. Retrying...");
+		}
 }
 
 bool network_send_rfid(unsigned long tag) {
