@@ -88,7 +88,7 @@ bool network_send_rfid(unsigned long tag) {
 	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) {
 		// UDP integration to send packets on local network
 		udp.beginPacket(targetIP, udpPort);
-		udp.printf("RFID_TAG:%lu | P_TWO\n", tag);
+		udp.printf("RFID_TAG:%lu | P_ONE\n", tag);
 
 		bool success = (udp.endPacket() == 1);
 		Serial.println(success ? "RFID: UDP packet sent successfully" : "RFID: UDP transmission failed");
@@ -108,7 +108,7 @@ bool network_send_breakbeam(bool broken) {
 	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) {
 		// UDP integration to send packets on local network
 		udp.beginPacket(targetIP, udpPort);
-		udp.printf("BREAKBEAM STATUS:%s | P_TWO\n", broken ? "BROKEN" : "UNBROKEN");
+		udp.printf("BREAKBEAM STATUS:%s | P_ONE\n", broken ? "BROKEN" : "UNBROKEN");
 
 		bool success = (udp.endPacket() == 1);
 		Serial.println(success ? "BB: UDP packet sent successfully" : "BB: UDP transmission failed");
@@ -128,7 +128,7 @@ bool network_send_hitDetector(bool hit) {
 	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) {
 		// UDP integration to send packets on local network
 		udp.beginPacket(targetIP, udpPort);
-		udp.printf("HIT DETECTED:%s | P_TWO\n", hit ? "YES" : "NO");
+		udp.printf("HIT DETECTED:%s | P_ONE\n", hit ? "YES" : "NO");
 
 		bool success = (udp.endPacket() == 1);
 		Serial.println(success ? "Accel: UDP packet sent successfully" : "Accel: UDP transmission failed");
@@ -148,7 +148,7 @@ bool network_send_ultrasonic(const int distances[2]) {
 	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) {
 		// UDP integration to send packets on local network
 		udp.beginPacket(targetIP, udpPort);
-		udp.printf("ULTRASONIC SENSOR DISTANCES:%d, %d | P_TWO\n", distances[0], distances[1]);
+		udp.printf("ULTRASONIC SENSOR DISTANCES:%d, %d | P_ONE\n", distances[0], distances[1]);
 
 		bool success = (udp.endPacket() == 1);
 		Serial.println(success ? "US: UDP packet sent successfully" : "US: UDP transmission failed");
@@ -168,7 +168,7 @@ bool network_send_fob(enum fobSignal signal) {
 	if (xSemaphoreTake(udpMutex, pdMS_TO_TICKS(100)) == pdTRUE) {
 		// UDP integration to send packets on local network
 		udp.beginPacket(targetIP, udpPort);
-		udp.printf("FOB KEY PRESSED: %d | P_TWO\n", signal);
+		udp.printf("FOB KEY PRESSED: %d | P_ONE\n", signal);
 
 		bool success = (udp.endPacket() == 1);
 		Serial.println(success ? "FOB: UDP packet sent successfully" : "FOB: UDP transmission failed");

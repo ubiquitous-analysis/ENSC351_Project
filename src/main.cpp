@@ -58,7 +58,7 @@ void ultrasonicTask(void *parameters) {
 		w1.ultrasonicWrapper_readValues(ultrasonicDistances);
 		if ((ultrasonicDistances[0] == 1 || ultrasonicDistances[1] == 1)) {
 			network_send_ultrasonic(ultrasonicDistances);
-			vTaskDelay(pdMS_TO_TICKS(175));
+			vTaskDelay(pdMS_TO_TICKS(150));
 		} else {
 			vTaskDelay(pdMS_TO_TICKS(50));
 		}
