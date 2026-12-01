@@ -6,7 +6,9 @@ app/CMakeFiles/beagleOutput.dir/src/main.cpp.o: \
  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/timingFunctions.h \
  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/eventEnums.h \
  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/udpListener.h \
- /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h /usr/include/stdio.h \
+ /usr/lib/gcc/aarch64-linux-gnu/14/include/stdbool.h \
+ /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/udp_scoreboard.h \
+ /usr/include/stdio.h \
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
  /usr/include/features.h /usr/include/features-time64.h \
  /usr/include/aarch64-linux-gnu/bits/wordsize.h \

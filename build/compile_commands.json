@@ -34,5 +34,11 @@
   "command": "/usr/bin/aarch64-linux-gnu-g++  -I/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include -I/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include -g -Wall -Werror -Wpedantic -Wextra -fdiagnostics-color -fsanitize=address -pthread -o CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o -c /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udpListener.cpp",
   "file": "/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udpListener.cpp",
   "output": "app/CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o"
+},
+{
+  "directory": "/home/nathan/ensc351/work/ENSC351_Project/build/app",
+  "command": "/usr/bin/aarch64-linux-gnu-g++  -I/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include -I/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include -g -Wall -Werror -Wpedantic -Wextra -fdiagnostics-color -fsanitize=address -pthread -o CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o -c /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp",
+  "file": "/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp",
+  "output": "app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o"
 }
 ]

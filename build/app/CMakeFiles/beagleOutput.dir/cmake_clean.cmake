@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o.d"
   "CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o"
   "CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o.d"
+  "CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o"
+  "CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o.d"
   "beagleOutput"
   "beagleOutput.pdb"
 )

@@ -52,7 +52,7 @@ static void* udpListenerThreadProcess(void* arg) {
         //     prevCommand[sizeof(prevCommand) - 1] = '\0';
         // }
 
-        char messageTx[MAX_LEN];
+        //char messageTx[MAX_LEN];
 
         enum player player_num;
         if (strstr(messageRx, "P_ONE") != NULL) {
@@ -99,9 +99,9 @@ static void* udpListenerThreadProcess(void* arg) {
         }
 
         // send reply back to sender
-        sin_len = sizeof(sinRemote);
-        sendto(socketDescriptor, messageTx, strlen(messageTx), 0, 
-                (struct sockaddr*) &sinRemote, sin_len);
+        //sin_len = sizeof(sinRemote);
+        //sendto(socketDescriptor, messageTx, strlen(messageTx), 0, 
+        //        (struct sockaddr*) &sinRemote, sin_len);
     }
     return NULL; // once told to exit while loop
 }

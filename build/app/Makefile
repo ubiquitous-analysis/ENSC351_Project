@@ -226,6 +226,30 @@ src/udpListener.cpp.s:
 	cd /home/nathan/ensc351/work/ENSC351_Project/build && $(MAKE) $(MAKESILENT) -f app/CMakeFiles/beagleOutput.dir/build.make app/CMakeFiles/beagleOutput.dir/src/udpListener.cpp.s
 .PHONY : src/udpListener.cpp.s
 
+src/udp_scoreboard.o: src/udp_scoreboard.cpp.o
+.PHONY : src/udp_scoreboard.o
+
+# target to build an object file
+src/udp_scoreboard.cpp.o:
+	cd /home/nathan/ensc351/work/ENSC351_Project/build && $(MAKE) $(MAKESILENT) -f app/CMakeFiles/beagleOutput.dir/build.make app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o
+.PHONY : src/udp_scoreboard.cpp.o
+
+src/udp_scoreboard.i: src/udp_scoreboard.cpp.i
+.PHONY : src/udp_scoreboard.i
+
+# target to preprocess a source file
+src/udp_scoreboard.cpp.i:
+	cd /home/nathan/ensc351/work/ENSC351_Project/build && $(MAKE) $(MAKESILENT) -f app/CMakeFiles/beagleOutput.dir/build.make app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.i
+.PHONY : src/udp_scoreboard.cpp.i
+
+src/udp_scoreboard.s: src/udp_scoreboard.cpp.s
+.PHONY : src/udp_scoreboard.s
+
+# target to generate assembly for a file
+src/udp_scoreboard.cpp.s:
+	cd /home/nathan/ensc351/work/ENSC351_Project/build && $(MAKE) $(MAKESILENT) -f app/CMakeFiles/beagleOutput.dir/build.make app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.s
+.PHONY : src/udp_scoreboard.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -247,6 +271,9 @@ help:
 	@echo "... src/udpListener.o"
 	@echo "... src/udpListener.i"
 	@echo "... src/udpListener.s"
+	@echo "... src/udp_scoreboard.o"
+	@echo "... src/udp_scoreboard.i"
+	@echo "... src/udp_scoreboard.s"
 .PHONY : help
 
 

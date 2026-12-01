@@ -8,6 +8,7 @@ beagleOutput: \
   CMakeFiles/beagleOutput.dir/src/main.cpp.o \
   CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o \
   CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o \
+  CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o \
   ../hal/libhal.a \
   /usr/lib/gcc/aarch64-linux-gnu/14/libstdc++.so \
   /usr/lib/gcc/aarch64-linux-gnu/14/../../../aarch64-linux-gnu/libm.so \
@@ -55,6 +56,8 @@ CMakeFiles/beagleOutput.dir/src/main.cpp.o:
 CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o:
 
 CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o:
+
+CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o:
 
 ../hal/libhal.a:
 

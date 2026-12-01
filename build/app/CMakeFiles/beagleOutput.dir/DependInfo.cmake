@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/main.cpp" "app/CMakeFiles/beagleOutput.dir/src/main.cpp.o" "gcc" "app/CMakeFiles/beagleOutput.dir/src/main.cpp.o.d"
   "/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/scoreLogic.cpp" "app/CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o" "gcc" "app/CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o.d"
   "/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udpListener.cpp" "app/CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o" "gcc" "app/CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o.d"
+  "/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp" "app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o" "gcc" "app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o.d"
   "" "app/beagleOutput" "gcc" "app/CMakeFiles/beagleOutput.dir/link.d"
   )
 

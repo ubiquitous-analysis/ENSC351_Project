@@ -128,12 +128,27 @@ app/CMakeFiles/beagleOutput.dir/src/udpListener.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/beagleOutput.dir/src/udpListener.cpp.s"
 	cd /home/nathan/ensc351/work/ENSC351_Project/build/app && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udpListener.cpp -o CMakeFiles/beagleOutput.dir/src/udpListener.cpp.s
 
+app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o: app/CMakeFiles/beagleOutput.dir/flags.make
+app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o: /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp
+app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o: app/CMakeFiles/beagleOutput.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/nathan/ensc351/work/ENSC351_Project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o"
+	cd /home/nathan/ensc351/work/ENSC351_Project/build/app && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o -MF CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o.d -o CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o -c /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp
+
+app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.i"
+	cd /home/nathan/ensc351/work/ENSC351_Project/build/app && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp > CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.i
+
+app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.s"
+	cd /home/nathan/ensc351/work/ENSC351_Project/build/app && /usr/bin/aarch64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/src/udp_scoreboard.cpp -o CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.s
+
 # Object files for target beagleOutput
 beagleOutput_OBJECTS = \
 "CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o" \
 "CMakeFiles/beagleOutput.dir/src/main.cpp.o" \
 "CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o" \
-"CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o"
+"CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o" \
+"CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o"
 
 # External object files for target beagleOutput
 beagleOutput_EXTERNAL_OBJECTS =
@@ -142,11 +157,12 @@ app/beagleOutput: app/CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o
 app/beagleOutput: app/CMakeFiles/beagleOutput.dir/src/main.cpp.o
 app/beagleOutput: app/CMakeFiles/beagleOutput.dir/src/scoreLogic.cpp.o
 app/beagleOutput: app/CMakeFiles/beagleOutput.dir/src/udpListener.cpp.o
+app/beagleOutput: app/CMakeFiles/beagleOutput.dir/src/udp_scoreboard.cpp.o
 app/beagleOutput: app/CMakeFiles/beagleOutput.dir/build.make
 app/beagleOutput: app/CMakeFiles/beagleOutput.dir/compiler_depend.ts
 app/beagleOutput: hal/libhal.a
 app/beagleOutput: app/CMakeFiles/beagleOutput.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nathan/ensc351/work/ENSC351_Project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable beagleOutput"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/nathan/ensc351/work/ENSC351_Project/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable beagleOutput"
 	cd /home/nathan/ensc351/work/ENSC351_Project/build/app && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/beagleOutput.dir/link.txt --verbose=$(VERBOSE)
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold "Copying ARM executable to public NFS directory"
 	cd /home/nathan/ensc351/work/ENSC351_Project/build/app && /usr/bin/cmake -E copy /home/nathan/ensc351/work/ENSC351_Project/build/app/beagleOutput ~/ensc351/public/beagleOutput
