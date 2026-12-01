@@ -5,6 +5,7 @@ app/CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o: /home/nathan/ensc351/work
   /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/eventEnums.h \
   /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/eventSystem.h \
   /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/player.h \
+  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/timingFunctions.h \
   /usr/include/aarch64-linux-gnu/bits/floatn-common.h \
   /usr/include/aarch64-linux-gnu/bits/floatn.h \
   /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
@@ -495,12 +496,6 @@ app/CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o:
 
 /usr/include/assert.h:
 
-/usr/include/c++/14/bits/stl_iterator_base_types.h:
-
-/usr/include/aarch64-linux-gnu/bits/waitflags.h:
-
-/usr/include/c++/14/queue:
-
 /usr/include/c++/14/bits/stl_function.h:
 
 /usr/include/c++/14/bits/stl_heap.h:
@@ -563,9 +558,9 @@ hal/libhal.a:
 
 /usr/include/c++/14/bits/alloc_traits.h:
 
-/usr/include/aarch64-linux-gnu/bits/types/FILE.h:
-
 /usr/include/c++/14/backward/binders.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/FILE.h:
 
 /usr/include/arpa/inet.h:
 
@@ -574,8 +569,6 @@ hal/libhal.a:
 /usr/include/aarch64-linux-gnu/bits/timesize.h:
 
 /usr/include/c++/14/cstddef:
-
-/usr/include/c++/14/bits/memory_resource.h:
 
 /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/eventEnums.h:
 
@@ -608,6 +601,10 @@ hal/libhal.a:
 /usr/include/c++/14/bits/functexcept.h:
 
 /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/udpListener.h:
+
+/usr/include/c++/14/bits/memory_resource.h:
+
+/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/timingFunctions.h:
 
 /usr/include/aarch64-linux-gnu/bits/types/__sigset_t.h:
 
@@ -697,6 +694,12 @@ app/CMakeFiles/beagleOutput.dir/src/main.cpp.o:
 
 /usr/include/c++/14/tuple:
 
+/usr/include/c++/14/bits/stl_iterator_base_types.h:
+
+/usr/include/aarch64-linux-gnu/bits/waitflags.h:
+
+/usr/include/c++/14/queue:
+
 /usr/include/aarch64-linux-gnu/sys/types.h:
 
 /usr/include/c++/14/bits/stl_pair.h:
@@ -780,8 +783,6 @@ app/CMakeFiles/beagleOutput.dir/src/main.cpp.o:
 /usr/include/aarch64-linux-gnu/bits/socket.h:
 
 /usr/include/aarch64-linux-gnu/bits/endian.h:
-
-/home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/timingFunctions.h:
 
 /usr/include/linux/types.h:
 

@@ -20,6 +20,11 @@ void Player::addScore(int addedScore){
     pthread_mutex_lock(&myMutex);
     {
         printf("added score is : %d\n",addedScore);
+        if(currentScore + addedScore < 0){
+            pthread_mutex_unlock(&myMutex);
+            printf("Error - score is already 0");
+            return;
+        }
         currentScore += addedScore;
         scoreHistory.push(addedScore);
     }

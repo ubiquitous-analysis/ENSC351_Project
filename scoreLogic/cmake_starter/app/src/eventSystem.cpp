@@ -1,6 +1,6 @@
 #include "eventSystem.h"
 #include "stdio.h"
-
+#include "hal/timingFunctions.h"
 #define DEBUG true
 
 void EventSystem::addEvent(enum event_type event, long long timeMs){
@@ -17,7 +17,7 @@ void EventSystem::addEvent(enum event_type event, long long timeMs){
             #if DEBUG
             //printf("Just added Ultrasonic. The current score is %d",getScore());
             #endif
-            hasAccelHit = false;
+            //hasAccelHit = false;
             break;
 
         case ACCELEROMETER:
@@ -37,18 +37,19 @@ void EventSystem::addEvent(enum event_type event, long long timeMs){
             // check if a point should be added from the accelerometer. 
             // Then set flag to false because a new value is being added under the threshold
             accEvaluateValues(timeMs);
-            hasAccelHit = false;
+            //hasAccelHit = false;
             return;
 
         case RFID:
             // this case is also nasty
-            eventQueue.push({RFID,timeMs});
+            //eventQueue.push({RFID,timeMs});
             latestEvent = {RFID,timeMs};
             // check if a point should be added from the accelerometer. 
             // Then set flag to false because a new value is being added under the threshold
             accEvaluateValues(timeMs);
             hasAccelHit = false;
             rfidEvaluateValues(timeMs);
+            //sleepForMs(5000);
             return;
 
 
@@ -75,19 +76,26 @@ void EventSystem::rfidEvaluateValues(long long timeMs){
         printf("ERROR: RFID was not the latest event!\n");
         return;
     }
+    if(timeOfLastAddedScore + TRIGGER_COOLDOWN >= timeMs){
+        emptyQueue();
+        return;
+    }
     // get the first event that is within the time frame.
     while (eventQueue.size() > 0){
         eventTag frontEvent = eventQueue.front();
         #if DEBUG
         printf("the front event is: %d\n",frontEvent.event);
+        printf("the time belonging to the event was: %lld\n", (timeMs - frontEvent.timeAddedMs));
         #endif
         if(frontEvent.timeAddedMs + TIMING_MARGIN_MS >= timeMs){
             switch(frontEvent.event){
                 case BREAKBEAM:
                     player_tracked.setWin();
+                    timeOfLastAddedScore = timeMs;
                     break;
                 case ULTRASONIC:
                     player_tracked.addScore(3);
+                    timeOfLastAddedScore = timeMs;
                     break;
                 default:
                     printf("ERROR, THIS LINE SHOULD NOT RUN!!!\n"); // the only events in the queue when this runs should be breakbeam and ultrasonic
@@ -103,12 +111,18 @@ void EventSystem::rfidEvaluateValues(long long timeMs){
 // does not look at the previous event, because adding events will call this function before adding them
 void EventSystem::accEvaluateValues(long long timeMs){
     // check to make sure no events have happened since the accelerometer 
+    if(hasAccelHit){
+        //printf("The accelerometer HAS hit!!!\n");
+    }
     if(hasAccelHit && (AccelerometerTag.timeAddedMs + TIMING_MARGIN_MS > timeMs)){
-        hasAccelHit = false;
-        AccelerometerTag = {ACCELEROMETER,0};
+        //printf("HELLLO_______________________________\n");
+        // if less than 500 Ms, you want to leave it alone!
+        // hasAccelHit = false;
+        // AccelerometerTag = {ACCELEROMETER,0};
     }
     else if(hasAccelHit && (AccelerometerTag.timeAddedMs + TIMING_MARGIN_MS <= timeMs)){
         // add the points and reset.
+        printf("The adding score section has run!");
         hasAccelHit = false;
         AccelerometerTag = {ACCELEROMETER,0};
         player_tracked.addScore(1);

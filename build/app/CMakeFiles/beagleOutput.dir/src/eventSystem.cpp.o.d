@@ -72,4 +72,5 @@ app/CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o: \
  /usr/include/aarch64-linux-gnu/bits/types/cookie_io_functions_t.h \
  /usr/include/aarch64-linux-gnu/bits/stdio_lim.h \
  /usr/include/aarch64-linux-gnu/bits/floatn.h \
- /usr/include/aarch64-linux-gnu/bits/floatn-common.h
+ /usr/include/aarch64-linux-gnu/bits/floatn-common.h \
+ /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/timingFunctions.h

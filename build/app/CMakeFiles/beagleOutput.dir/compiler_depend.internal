@@ -6,6 +6,7 @@ app/CMakeFiles/beagleOutput.dir/src/eventSystem.cpp.o
  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/eventEnums.h
  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/app/include/eventSystem.h
  /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/player.h
+ /home/nathan/ensc351/work/ENSC351_Project/scoreLogic/cmake_starter/hal/include/hal/timingFunctions.h
  /usr/include/aarch64-linux-gnu/bits/floatn-common.h
  /usr/include/aarch64-linux-gnu/bits/floatn.h
  /usr/include/aarch64-linux-gnu/bits/libc-header-start.h

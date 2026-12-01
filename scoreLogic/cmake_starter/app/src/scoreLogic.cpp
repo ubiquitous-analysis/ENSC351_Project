@@ -6,6 +6,7 @@
 #include "eventSystem.h"
 #include "hal/timingFunctions.h"
 
+#define DEBUG true
 EventSystem player1;
 EventSystem player2;
 
@@ -18,6 +19,11 @@ static void *checkAccelerometer(void *arg);
 bool isInitialized = false;
 
 void scoreLogic_markEvent(enum event_type event, enum player eventPlayer){
+    #if DEBUG
+    printf("An event was detected!!\n");
+    printf("The event is: %d\n",event);
+    printf("the player is: %d\n", eventPlayer);
+    #endif 
     switch(eventPlayer){
         case PLAYER_1:
             return player1.addEvent(event,getTimeInMs());
@@ -54,6 +60,7 @@ static void *checkAccelerometer(void *arg){
         }
         /************************************************ */
         // Check for both players there isn't an accelerometer hit that has not been counted
+        //printf("The thread checking is running!\n");
         player1.accEvaluateValues(getTimeInMs());
         player2.accEvaluateValues(getTimeInMs());
         sleepForMs(100);

@@ -38,20 +38,19 @@ static void* udpListenerThreadProcess(void* arg) {
 
         messageRx[bytesRx] = 0; // null-terminate
         messageRx[strcspn(messageRx, "\r\n")] = 0; // remove \n 
-
         // Replying
 
         // <enter> repeating the previous command:
-        static char prevCommand[MAX_LEN] = "blep"; 
-        if (strlen(messageRx) == 0) {
-            // user sent blank input; reuse prev command
-            strncpy(messageRx, prevCommand, sizeof(messageRx) - 1);
-            messageRx[sizeof(messageRx) - 1] = '\0';
-        } else {
-            // user sent new command, write into prevComamnd
-            strncpy(prevCommand, messageRx, sizeof(prevCommand) - 1);
-            prevCommand[sizeof(prevCommand) - 1] = '\0';
-        }
+        // static char prevCommand[MAX_LEN] = "blep"; 
+        // if (strlen(messageRx) == 0) {
+        //     // user sent blank input; reuse prev command
+        //     strncpy(messageRx, prevCommand, sizeof(messageRx) - 1);
+        //     messageRx[sizeof(messageRx) - 1] = '\0';
+        // } else {
+        //     // user sent new command, write into prevComamnd
+        //     strncpy(prevCommand, messageRx, sizeof(prevCommand) - 1);
+        //     prevCommand[sizeof(prevCommand) - 1] = '\0';
+        // }
 
         char messageTx[MAX_LEN];
 
@@ -65,8 +64,8 @@ static void* udpListenerThreadProcess(void* arg) {
         if (strncmp(messageRx, "RFID_TAG", 8) == 0) { // RFID
             scoreLogic_markEvent(RFID, player_num);
         }
-        else if (strncmp(messageRx, "BREAKBEAM STATUS", 24) == 0) { // BREAKBEAM
-            if (strstr(messageRx, "BROKEN") != NULL) {
+        else if (strncmp(messageRx, "BREAKBEAM STATUS", 16) == 0) { // BREAKBEAM
+            if (strncmp(messageRx + 17, "BROKEN", 6) == 0) {
                 scoreLogic_markEvent(BREAKBEAM, player_num);
             }
         }
@@ -82,16 +81,16 @@ static void* udpListenerThreadProcess(void* arg) {
         }
         else if (strncmp(messageRx, "FOB KEY PRESSED", 15) == 0) { // FOB
             switch (messageRx[17]) {
-                case 0: // sigA: INCR
+                case '0': // sigA: INCR
                     scoreLogic_markEvent(INCR_BUTTON, player_num);
                     break;
-                case 1: // sigB: DECR
+                case '1': // sigB: DECR
                     scoreLogic_markEvent(DECR_BUTTON, player_num);
                     break;
-                case 2: // sigC: UNDO
+                case '2': // sigC: UNDO
                     scoreLogic_markEvent(UNDO_BUTTON, player_num);
                     break;
-                case 3: // sigD: SETWIN
+                case '3': // sigD: SETWIN
                     scoreLogic_markEvent(setWIN_BUTTON, player_num);
                     break;
                 default:
