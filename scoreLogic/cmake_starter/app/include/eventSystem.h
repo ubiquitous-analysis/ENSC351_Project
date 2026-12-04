@@ -17,7 +17,7 @@ struct eventTag{
 // whether an accerometer reading has had enough margin, both before and after to get a point.
 
 #define TIMING_MARGIN_MS 2000
-#define TRIGGER_COOLDOWN 50000
+#define TRIGGER_COOLDOWN 10000
 class EventSystem{
     public: 
     // adds the event and the time it happened

@@ -5,11 +5,13 @@
 #include "udp_scoreboard.h"
 #include "stdio.h"
 int main(){
-    printf("Hello, is this working?\n");
     scoreLogic_init();
-    printf("finished initializing\n");
+    printf("scoreLLogic_init complete\n");
     udpListener_init();
-    printf("STARTING PROGRAM!!!");
+    printf("udpListener_init complete\n");
+    scoreboard_init();
+    printf("scoreboard_init complete\n");
+
     for (int i= 0;i<200000; i++){
         sleepForMs(100);
         printf("the p1 score is %d\n",scoreLogic_getScore(PLAYER_1));
@@ -17,6 +19,8 @@ int main(){
         scoreboard_send(scoreLogic_getScore(PLAYER_2), scoreLogic_getScore(PLAYER_1));
 
     }
-    //udpListener_cleanup();
+
+    scoreboard_cleanup();
+    udpListener_cleanup();
     scoreLogic_cleanup();
 }

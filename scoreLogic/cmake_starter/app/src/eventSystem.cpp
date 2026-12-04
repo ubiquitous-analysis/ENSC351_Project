@@ -78,6 +78,7 @@ void EventSystem::rfidEvaluateValues(long long timeMs){
     }
     if(timeOfLastAddedScore + TRIGGER_COOLDOWN >= timeMs){
         emptyQueue();
+        printf("TIME OUT --- EVENT HAPPENED RECENTLY\n");
         return;
     }
     // get the first event that is within the time frame.
