@@ -18,7 +18,7 @@ Code flashed to both ESP32 microcontrollers. This has all the sensor programming
 ---
 
 ## `ScoreLogic`
-Code deployed to the BYAI. This reads from UDP and processes the data obtained into usable logic to power the automatic scoreboard. All computations are handled in this branch, and subsequently sent into UDP on a different port.  
+Code deployed to the BYAI. This reads from UDP and processes the data obtained into usable logic to power the automatic scoreboard. An "event system" is created for each player, which tracks the order of events and status of that player's scoreboard ("scoreLogic"), giving points as needed. All computations are handled in this branch, and subsequently sent into UDP on a different port.  
 **Relevant folders:** `scoreLogic/cmake_starter/app/`, `scoreLogic/cmake_starter/hal/`
 
 ### `src/`
