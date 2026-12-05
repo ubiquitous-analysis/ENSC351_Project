@@ -31,8 +31,23 @@ Code deployed to the BYAI. This reads from UDP and processes the data obtained i
 * `player.cpp` -
 * `timingFunctions.cpp` -
 
-## `scoreboard-server`
-asdfasdfasdf  
-**Relevant folders:** 
+## Scoreboard Server (part of `scoreLogic`)
+Web scoreboard deployed to the BYAI along the score logic. It receives score data over UDP and displays it on a webpage.  
 
+> **Note:** The implemented version is on the scoreLogic branch, not the separate 'scoreboard-server' branch.
+ 
+**Relevant folders:**
+`scoreLogic/ENSC351_Project-scoreboard-server/app/`
+`scoreLogic/ENSC351_Project-scoreboard-server/server/`
+`scoreLogic/ENSC351_Project-scoreboard-server/server/public`
 
+### `app/`
+* `udp_scoreboard.cpp` - Sends score updates over UDP to the scoreboard server. 
+
+### `server/`
+* `server.js` - Runs the Node.js web server, receives UDP score updates, and forwards them to the browser display.
+
+### `server/public/`
+* `index.html` - Defines the layout of the scoreboard web page.
+* `stylesheets/style.css` - Styles the scoreboard page.
+* `javascript/code.js` - Handles the client-side logic, receives updates from the server, and refreshes the displayed scores.
