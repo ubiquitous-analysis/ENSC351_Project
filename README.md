@@ -31,15 +31,15 @@ Code deployed to the BYAI. This reads from UDP and processes the data obtained i
 * `player.cpp` -
 * `timingFunctions.cpp` -
 
-## Scoreboard Server (part of `scoreLogic`)
+## `Scoreboard-Server`
 Web scoreboard deployed to the BYAI along the score logic. It receives score data over UDP and displays it on a webpage.  
 
-> **Note:** The implemented version is on the scoreLogic branch, not the separate 'scoreboard-server' branch.
+> **Note:** The implemented version was added to the scoreLogic branch, however it is identical to the independent 'scoreboard-server' branch. 
  
 **Relevant folders:**
-`scoreLogic/ENSC351_Project-scoreboard-server/app/`
-`scoreLogic/ENSC351_Project-scoreboard-server/server/`
-`scoreLogic/ENSC351_Project-scoreboard-server/server/public`
+`scoreboard-server/app/`
+`scoreboard-server/server/`
+`scoreboard-server/server/public/`
 
 ### `app/`
 * `udp_scoreboard.cpp` - Sends score updates over UDP to the scoreboard server. 
